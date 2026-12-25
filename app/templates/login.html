@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<form class="login" method="post"><h1>Welcome back</h1><label>Password<input required autofocus type="password" name="password" autocomplete="current-password"></label>{% if error %}<p role="alert">{{ error }}</p>{% endif %}<button class="primary">Log in</button></form>{% endblock %}

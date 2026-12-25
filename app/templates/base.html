@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldwork · Job board</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'</script>
+<link rel="stylesheet" href="/static/board.css"><script defer src="/static/htmx.min.js"></script><script defer src="https://cdn.tailwindcss.com"></script></head>
+<body><header><div class="shell bar"><a class="brand" href="/"><b aria-hidden="true">⌁</b>Fieldwork</a><div class="actions"><button aria-label="Toggle theme" title="Toggle theme" onclick="const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)">◐</button>{% if locked %}<form method="post" action="/logout"><button>Log out</button></form>{% endif %}</div></div></header><main class="shell">{% block content %}{% endblock %}</main></body></html>

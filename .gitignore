@@ -1,0 +1,15 @@
+.env
+*.db*
+.venv/
+__pycache__/
+.pytest_cache/
+.env.*
+!.env.example
+*.sqlite*
+venv/
+.vscode/
+*.mp4
+*.zip
+*.bundle
+*.pem
+*.key

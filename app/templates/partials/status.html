@@ -1,0 +1,1 @@
+<div id="status" class="status" {% if partial %}hx-swap-oob="true"{% endif %}>{% for label in ['Active','Saved','Applied'] %}<div><strong>{{ counts[loop.index0] }}</strong> {{ label }}</div>{% endfor %}<aside><i></i>{% if latest %}Last import {{ latest.ran_at.strftime('%b %d, %H:%M') }} UTC · +{{ latest.added_count }}{% else %}Awaiting first import{% endif %}</aside></div>

@@ -1,0 +1,1 @@
+{% if partial %}{% include "partials/status.html" %}{% endif %}<p class="result-count">{{ jobs|length }} {{ 'listing' if jobs|length==1 else 'listings' }}</p><section class="cards grid gap-4">{% for job in jobs %}{% include "partials/card.html" %}{% else %}<div class="empty"><h2>No matching jobs</h2><p>Adjust your filters or add a listing.</p></div>{% endfor %}</section>
