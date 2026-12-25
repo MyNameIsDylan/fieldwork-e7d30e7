@@ -70,7 +70,7 @@ def track(job_id: int, request: Request, action: Literal["is_saved","has_applied
 
 
 @router.post("/jobs/manual")
-def manual(position: str = Form(), company: str = Form(), job_url: str = Form(""), summary: str = Form(""),
+def manual(request: Request, position: str = Form(), company: str = Form(), job_url: str = Form(""), summary: str = Form(""),
            role_type_raw: str = Form(""), location: str = Form(""), db: Session = Depends(database)):
     try:
         job = JobInput(position=position, company=company, job_url=job_url or None, summary=summary,
@@ -78,4 +78,6 @@ def manual(position: str = Form(), company: str = Form(), job_url: str = Form(""
     except ValidationError:
         raise HTTPException(422, "Enter a position, company and a valid HTTP(S) listing URL if supplied.")
     result = import_batch(db, Batch(source="Manual", jobs=[job]))
+    if request.headers.get("HX-Request") == "true":
+        return board(request, db)
     return RedirectResponse("/?notice=" + ("added" if result["added"] else "duplicate"), 303)

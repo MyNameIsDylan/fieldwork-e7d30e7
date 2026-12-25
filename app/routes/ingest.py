@@ -64,7 +64,7 @@ def import_batch(db, batch):
         values = job.model_dump()
         url = str(job.job_url) if job.job_url else None
         key = json.dumps([" ".join(s.casefold().split()) for s in (job.position, job.company)])
-        match = Job.fallback_key == key if url else Job.identity_key == key
+        match = Job.job_url == url if url else Job.identity_key == key
         if db.scalar(select(Job.id).where(match).limit(1)) is not None:
             continue
         values.update(identity_key=key, job_url=url, fallback_key=None if url else key, source=batch.source,

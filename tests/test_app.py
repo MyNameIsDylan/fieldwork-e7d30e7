@@ -61,11 +61,12 @@ def test_ingest(board, monkeypatch):
     assert ingest(c).json() == {"received":3,"added":3,"skipped":0}
     track(c, "is_saved", "true")
     assert ingest(c).json() == {"received":3,"added":0,"skipped":3}
+    assert ingest(c, {"source":"Demo","jobs":[{"position":"Renamed", "company":"Different", "job_url":"https://example.org/a"}]}).json()["skipped"] == 1
     assert ingest(c, {"source":"Demo","jobs":[{"position":" ALPHA ", "company":"fiction  lab"}]}).json()["skipped"] == 1
     with Session(engine) as db:
         assert db.get(Job, 1).is_saved
         assert db.get(Job, 1).role_category == "Internship"
-        assert [r.added_count for r in db.scalars(select(IngestRun).order_by(IngestRun.id))] == [3,0,0]
+        assert [r.added_count for r in db.scalars(select(IngestRun).order_by(IngestRun.id))] == [3,0,0,0]
     monkeypatch.delenv("INGEST_API_KEY")
     assert ingest(c).status_code == 401
 
@@ -114,4 +115,7 @@ def test_manual_and_render(board):
     assert "already on your board" in page
     assert 'target="_blank" rel="noopener noreferrer"' in page
     assert c.post("/jobs/manual",data=dict(data,job_url="javascript:evil")).status_code == 422
+    htmx = c.post("/jobs/manual", data={"position":"HTMX role", "company":"HTMX lab"}, headers=HX)
+    assert htmx.status_code == 200
+    assert "HTMX role" in htmx.text
     assert c.get("/static/htmx.min.js").status_code == 200
